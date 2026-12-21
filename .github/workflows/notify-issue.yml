@@ -4,12 +4,14 @@ on:
   issues:
     types: [opened]
 
+permissions: {}
+
 jobs:
   issue:
     runs-on: ubuntu-latest
     name: New Issue Notification
     steps:
-      - uses: mattermost/action-mattermost-notify@2.0.0
+      - uses: mattermost/action-mattermost-notify@b7d118e440bf2749cd18a4a8c88e7092e696257a # 2.0.0
         with:
           MATTERMOST_WEBHOOK_URL: ${{ secrets.MATTERMOST_WEBHOOK_URL }}
           MATTERMOST_USERNAME: ${{ secrets.MATTERMOST_USERNAME}}
